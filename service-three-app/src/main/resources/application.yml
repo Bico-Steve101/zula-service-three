@@ -1,0 +1,70 @@
+spring:
+  application:
+    name: service-three
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/service_three
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: service_three
+  flyway:
+    schemas: service_three
+    locations: classpath:db/migration
+
+zula:
+  queue:
+    auto-create-queues: true
+    queue-prefix: "zula"
+    exchange-suffix: "-exchange"
+  database:
+    auto-create-schema: true
+    schema-prefix: "zula"
+    enable-auditing: true
+    enable-flyway: true
+  swagger:
+    enabled: true
+    title: "ServiceThree API"
+    description: "ServiceThree Microservice API"
+    base-package: "com.zula.service.three"
+  monitoring:
+    enabled: true
+    application-name: "service-three"
+    enable-prometheus: true
+  security:
+    enabled: true
+    jwt-secret: ${JWT_SECRET:service-three-secret-key}
+    jwt-expiration: 86400000
+  validation:
+    enabled: true
+    fail-fast: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.zula: DEBUG
+    org.springframework.amqp: INFO
+
+# Migration naming convention: Vyyyy.MM.dd.HH.mm.ss__meaningful_name.sql
+# Example generated file: V2025.12.06.04.05.49__initial_migration.sql (update with your own name when adding new migrations)
